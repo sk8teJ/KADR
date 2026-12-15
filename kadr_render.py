@@ -40,6 +40,13 @@ def main() -> int:
             value = row.get("image")
             if value and not Path(value).is_absolute():
                 row["image"] = str((args.project.parent / value).resolve())
+        for track in shot.get("tracks", []):
+            for key in ("image",):
+                value=track.get(key)
+                if value and not Path(value).is_absolute():
+                    track[key]=str((args.project.parent/value).resolve())
+            for action in track.get("keyframes", []):
+                action["poses"]=[str((args.project.parent/p).resolve()) if not Path(p).is_absolute() else p for p in action.get("poses", [])]
     csv_path = args.csv or args.project.with_name("exposure.csv")
     write_exposure_csv(csv_path, shots)
     if args.output:
