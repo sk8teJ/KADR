@@ -6,8 +6,8 @@
     {"id":"head", "kind":"base", "required":true, "z":20, "states":["front","three_quarter","profile"]},
     {"id":"hair_back", "kind":"hair", "required":false, "z":15, "states":["neutral","wind_left","wind_right"]},
     {"id":"hair_front", "kind":"hair", "required":false, "z":40, "states":["neutral","wind_left","wind_right"]},
-    {"id":"eyes", "kind":"face", "required":false, "z":50, "states":["open","half","closed"]},
-    {"id":"mouth", "kind":"face", "required":false, "z":51, "states":["closed","A","E","O","smile"]},
+    {"id":"eyes", "kind":"face", "required":false, "z":50, "states":["open","half","closed"], "path":"characters/hero01/layers/eyes_{state}.png"},
+    {"id":"mouth", "kind":"face", "required":false, "z":51, "states":["closed","A","E","O","smile"], "path":"characters/hero01/layers/mouth_{state}.png"},
     {"id":"clothing", "kind":"costume", "required":true, "z":30, "states":["default"]},
     {"id":"effects", "kind":"effects", "required":false, "z":100, "states":["none","rain","wind"]}
   ],
