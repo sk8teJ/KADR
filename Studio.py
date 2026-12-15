@@ -4,7 +4,7 @@ from tkinter import filedialog as fd,messagebox,simpledialog
 from pathlib import Path
 from PIL import Image,ImageTk,ImageOps,ImageDraw
 from kadr_core import render_frame as core_frame, export_video as core_export, save_project, write_exposure_csv, normalize_shot, shift_action
-from command_parser import parse_command
+from command_parser import parse_command, validate_proposal
 from urllib.request import urlopen
 D=Path(__file__).resolve().parent
 W=D.parent/'work'
@@ -364,7 +364,15 @@ if __name__=='__main__':
         global pending_command
         if not pending_command or pending_command.get('status')!='proposed':
             status.set('Нет подтверждённого предложения');return
+        errors=validate_proposal(pending_command, int(shots[idx]['seconds']*24))
+        if errors:
+            status.set('Ошибка: '+'; '.join(errors));return
         for change in pending_command['changes']:
+            if change.get('operation')=='shift':
+                try: shift_action(shots[idx],change['id'],change['offset'])
+                except (KeyError,ValueError) as error:
+                    status.set(str(error));return
+                continue
             track=next((t for t in shots[idx].setdefault('tracks',[]) if t.get('id')=='motion'),None)
             if track is None:
                 track={'id':'motion','kind':'action','visible':True,'keyframes':[]};shots[idx]['tracks'].append(track)
