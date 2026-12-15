@@ -4,6 +4,7 @@ from tkinter import filedialog as fd,messagebox,simpledialog
 from pathlib import Path
 from PIL import Image,ImageTk,ImageOps,ImageDraw
 from kadr_core import render_frame as core_frame, export_video as core_export, save_project, write_exposure_csv, normalize_shot, shift_action
+from command_parser import parse_command
 from urllib.request import urlopen
 D=Path(__file__).resolve().parent
 W=D.parent/'work'
@@ -351,6 +352,24 @@ if __name__=='__main__':
                     for row in track.get('exposure',[]):
                         if row.get('image')==value:row['image']=project_path(path)
         save();status.set(f'Перепривязано: {Path(old).name}')
+    pending_command=None
+    def propose_command():
+        global pending_command
+        text=command_entry.get().strip()
+        pending_command=parse_command(text)
+        proposal.delete('1.0','end')
+        proposal.insert('end',json.dumps(pending_command,ensure_ascii=False,indent=2))
+        status.set('Предложение готово. Нажми «Применить» только после проверки.')
+    def apply_command():
+        global pending_command
+        if not pending_command or pending_command.get('status')!='proposed':
+            status.set('Нет подтверждённого предложения');return
+        for change in pending_command['changes']:
+            track=next((t for t in shots[idx].setdefault('tracks',[]) if t.get('id')=='motion'),None)
+            if track is None:
+                track={'id':'motion','kind':'action','visible':True,'keyframes':[]};shots[idx]['tracks'].append(track)
+            track['keyframes'].append({'id':change['id'],'start':change['start'],'end':change['end'],'poses':[],'degrees':change.get('degrees')})
+        save();status.set('Команда применена');pending_command=None
     top=tk.Frame(root);top.pack(fill='x')
     tk.Label(top,text='  KADR    /    01    ',fg='#bcaaff',font=('Segoe UI',15,'bold')).pack(side='left')
     for l,fn in [('+ План',add),('Удалить',remove),('Фон',lambda:attach('bg')),('Персонаж PNG',lambda:attach('actor')),('Сохранить',save),('CSV кадров',lambda:(save(),messagebox.showinfo('CSV',str(D/'exposure.csv')))),('Экспорт MP4',render)]:btn(top,l,fn)
@@ -390,6 +409,15 @@ if __name__=='__main__':
     btn(action_row,'+ Действие',add_action)
     btn(action_row,'Изменить',edit_action)
     btn(action_row,'Перепривязать',relink_missing)
+    tk.Label(side,text='Русская команда',fg='#aab4cf').pack(anchor='w',pady=(12,0))
+    command_entry=tk.Entry(side,bg='#10131b',insertbackground='white')
+    command_entry.pack(fill='x',ipady=3)
+    command_entry.insert(0,'Поверни голову на 35 градусов с кадра 24 за 16 кадров')
+    command_row=tk.Frame(side);command_row.pack(fill='x')
+    btn(command_row,'Предложить',propose_command)
+    btn(command_row,'Применить',apply_command)
+    proposal=tk.Text(side,height=6,width=34,bg='#10131b',fg='#cbd3ee',insertbackground='white')
+    proposal.pack(fill='x',pady=(2,0))
     btn(action_row,'← 8 кадров',lambda:shift_selected(-8))
     btn(action_row,'8 кадров →',lambda:shift_selected(8))
     screen=tk.Label(root);screen.pack(padx=10,pady=8,expand=True)
