@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "character": "hero01",
+  "layers": [
+    {"id":"body", "kind":"base", "required":true, "z":10, "states":["neutral"]},
+    {"id":"head", "kind":"base", "required":true, "z":20, "states":["front","three_quarter","profile"]},
+    {"id":"hair_back", "kind":"hair", "required":false, "z":15, "states":["neutral","wind_left","wind_right"]},
+    {"id":"hair_front", "kind":"hair", "required":false, "z":40, "states":["neutral","wind_left","wind_right"]},
+    {"id":"eyes", "kind":"face", "required":false, "z":50, "states":["open","half","closed"]},
+    {"id":"mouth", "kind":"face", "required":false, "z":51, "states":["closed","A","E","O","smile"]},
+    {"id":"clothing", "kind":"costume", "required":true, "z":30, "states":["default"]},
+    {"id":"effects", "kind":"effects", "required":false, "z":100, "states":["none","rain","wind"]}
+  ],
+  "actions": {
+    "blink": {"track":"eyes", "states":["open","closed","open"], "frames":[0,3,6]},
+    "talk": {"track":"mouth", "states":["closed","A","E","O"], "manual_override":true},
+    "wind": {"track":"hair_front", "states":["neutral","wind_left","neutral"], "manual_override":true}
+  }
+}
