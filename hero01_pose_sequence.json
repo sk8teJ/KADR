@@ -1,0 +1,16 @@
+{
+  "character": "hero01",
+  "fps": 24,
+  "frames": 240,
+  "poses": [
+    {"id":"front_hold","start":0,"end":48,"image":"characters/hero01/front.png"},
+    {"id":"turn_three_quarter","start":48,"end":96,"image":"characters/hero01/three_quarter.png"},
+    {"id":"profile_hold","start":96,"end":120,"image":"characters/hero01/profile.png"},
+    {"id":"blink_full_pose","start":120,"end":126,"image":"characters/hero01/blink_full.png"},
+    {"id":"profile_after_blink","start":126,"end":240,"image":"characters/hero01/profile.png"}
+  ],
+  "validation": {
+    "same_canvas_required": true,
+    "face_layers_disabled_until_pixel_aligned": true
+  }
+}
