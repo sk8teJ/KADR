@@ -12,5 +12,5 @@ assert len(ids)==len(set(ids))
 assert all(x['z']>=0 for x in layers['layers'])
 for action,data in layers['actions'].items():
     assert data['track'] in ids, (action,data['track'])
-    assert len(data['states'])==len(data['frames']) or data.get('manual_override')
+    assert data.get('manual_override') or len(data['states'])==len(data.get('frames', []))
 print('character layer contract passed')
