@@ -358,6 +358,7 @@ Project/
 | 15.12.2026 | Этап 2, сопоставимые позы | [blender_compare.py](blender_compare.py), [compare_2d_reference.py](compare_2d_reference.py), [opentoonz_compare](opentoonz_compare) | Blender создал 96-кадровую сцену с телом, головой и рукой, а 2D получил три эталонные позы. OpenToonz 1.8.0 установлен в рабочую папку. Художественное сравнение ещё не принято |
 | 15.12.2026 | Этапы 2–5, технический проход | [Stage2-5-Report.md](Stage2-5-Report.md), [character_schema.json](character_schema.json), [action_library.json](action_library.json), [scene_stage2_5.json](scene_stage2_5.json) | Проверены Blender, OpenToonz, контракт героя, библиотека действий, 96 кадров без моделей и локальный RIFE. Открыты художественные задачи и режим «предложить → сравнить → принять» |
 | 15.12.2026 | Этап 3, черновой герой | [hero01-model-sheet-v1.png](assets/hero01-model-sheet-v1.png) | Создан единый лист с фасом, ¾, профилем и спиной. Это черновик, не финальное утверждение дизайна |
+| 15.12.2026 | Этапы 4–5, контрольный проход | [pilot_scene.json](pilot_scene.json), [pilot_scene.mp4](pilot_scene.mp4), [variant_manager.py](variant_manager.py), [test_stage4_5.py](test_stage4_5.py) | Собрана 10-секундная / 240-кадровая сцена без моделей. Добавлен журнал вариантов с принятием и отклонением. Художественная приёмка и UI вариантов ещё впереди |
 
 <a id="prompts"></a>
 ## 9. Промпты для разработки и теста сцены

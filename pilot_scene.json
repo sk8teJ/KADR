@@ -1,0 +1,19 @@
+[
+  {
+    "schema_version": 1,
+    "id": "S010",
+    "name": "Платформа — пилот",
+    "seconds": 10,
+    "zoom": 5,
+    "rain": true,
+    "prompt": "platform at night",
+    "seed": 10,
+    "bg": "assets/15bfac9c915720c68ead6a5f6c71106455a6ddfbd7115883c18875f67fafe02f.png",
+    "actor": "characters/hero01/front.png",
+    "tracks": [
+      {"id":"hero", "kind":"character", "visible":true, "image":"characters/hero01/front.png",
+       "keyframes":[{"id":"turn_head", "start":48, "end":96, "poses":["characters/hero01/front.png", "characters/hero01/three_quarter.png", "characters/hero01/profile.png"]}]},
+      {"id":"effects", "kind":"effects", "visible":true, "keyframes":[{"id":"wind", "start":0, "end":240}]}
+    ]
+  }
+]
