@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "S001",
+  "fps": 24,
+  "frames": 96,
+  "set": "platform",
+  "actors": ["hero01"],
+  "mode": "no_models",
+  "actions": [
+    {"id":"a_hold","type":"hold","start":0,"end":24,"pose":"front"},
+    {"id":"a_turn","type":"turn_head","start":24,"end":41,"degrees":35,"ease":"ease_in_out"},
+    {"id":"a_hold_right","type":"hold","start":41,"end":96,"pose":"right"}
+  ],
+  "tracks": [
+    {"id":"background","visible":true,"image":"assets/15bfac9c915720c68ead6a5f6c71106455a6ddfbd7115883c18875f67fafe02f.png"},
+    {"id":"hero","visible":true,"keyframes":[{"id":"turn_head","start":24,"end":41,"poses":["characters/hero01/front.png","characters/hero01/right.png"]}]},
+    {"id":"eyes","visible":true,"keyframes":[]},
+    {"id":"effects","visible":true,"keyframes":[]}
+  ]
+}

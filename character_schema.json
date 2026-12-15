@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "hero01",
+  "display_name": "Главный герой",
+  "source": "generated draft v1; requires user approval before final use",
+  "model_sheet": "assets/hero01-model-sheet-v1.png",
+  "reference_views": {
+    "front": "characters/hero01/front.png",
+    "three_quarter": "characters/hero01/three_quarter.png",
+    "profile": "characters/hero01/profile.png",
+    "back": "characters/hero01/back.png"
+  },
+  "skeleton": {
+    "root": "hips",
+    "bones": ["hips", "spine", "neck", "head", "upper_arm_l", "forearm_l", "hand_l", "upper_arm_r", "forearm_r", "hand_r", "thigh_l", "shin_l", "foot_l", "thigh_r", "shin_r", "foot_r"]
+  },
+  "poses": ["front", "middle", "right", "profile"],
+  "expressions": ["neutral", "blink", "surprised", "worried"],
+  "palette": {"line": "#182033", "skin": "#D6A98A", "primary": "#466ED2", "shadow": "#26305E"},
+  "constraints": {"max_head_turn_degrees": 45, "max_elbow_degrees": 150, "foot_contact_required": true}
+}

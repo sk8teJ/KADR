@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "actions": {
+    "hold": {"parameters": ["pose"], "tracks": ["character"]},
+    "breathe": {"parameters": ["strength"], "tracks": ["body"]},
+    "look": {"parameters": ["direction", "duration"], "tracks": ["eyes"]},
+    "blink": {"parameters": ["duration"], "tracks": ["eyes"]},
+    "turn_head": {"parameters": ["degrees", "duration", "ease"], "tracks": ["head", "hair"]},
+    "step": {"parameters": ["foot", "distance", "duration"], "tracks": ["body", "legs"]}
+  }
+}

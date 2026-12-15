@@ -1,0 +1,12 @@
+work/
+venv/
+engine/
+*.pth
+*.safetensors
+*.zip
+cache/
+renders/
+__pycache__/
+*.mp4
+*.blend
+*.lnk

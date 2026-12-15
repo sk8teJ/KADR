@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Station",
+    "seconds": 3,
+    "zoom": 2,
+    "rain": false,
+    "prompt": "empty railway station at night, neon reflections, moonlit clouds",
+    "seed": 42,
+    "bg": "assets\\15bfac9c915720c68ead6a5f6c71106455a6ddfbd7115883c18875f67fafe02f.png",
+    "actor": "assets\\f91fd17e9fb3bce3848f80d3f5ebdb266af5c39bdb4c88a1c496213cb5c55842.png",
+    "line": "",
+    "schema_version": 1,
+    "id": "station",
+    "keyframes": [],
+    "exposure": [],
+    "layers": []
+  }
+]

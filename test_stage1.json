@@ -1,0 +1,16 @@
+[
+  {
+    "schema_version": 1,
+    "id": "S001",
+    "name": "Точный тайминг",
+    "seconds": 4,
+    "zoom": 0,
+    "rain": false,
+    "bg": "assets/15bfac9c915720c68ead6a5f6c71106455a6ddfbd7115883c18875f67fafe02f.png",
+    "exposure": [
+      {"start": 0, "end": 24, "image": "assets/15bfac9c915720c68ead6a5f6c71106455a6ddfbd7115883c18875f67fafe02f.png"},
+      {"start": 24, "end": 41, "image": "assets/f91fd17e9fb3bce3848f80d3f5ebdb266af5c39bdb4c88a1c496213cb5c55842.png"},
+      {"start": 41, "end": 96, "image": "assets/15bfac9c915720c68ead6a5f6c71106455a6ddfbd7115883c18875f67fafe02f.png"}
+    ]
+  }
+]
